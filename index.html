@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaana, Happy New Year 2027 ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true"><clipPath id="heart" clipPathUnits="objectBoundingBox"><path d="M.5 .97C.2 .76 0 .57 0 .32C0 .13 .14 .03 .28 .03C.39 .03 .46 .1 .5 .18C.54 .1 .61 .03 .72 .03C.86 .03 1 .13 1 .32C1 .57 .8 .76 .5 .97Z"/></clipPath></svg>
+
+<section>
+  <h1>Happy New Year, Mera Bachaa</h1>
+  <div class="photo"><div class="frame">
+    <!-- To change the video, replace video.mp4 -->
+    <video id="video" src="video.mp4" autoplay loop muted playsinline preload="auto" aria-label="Mahvish"></video>
+  </div></div>
+  <p id="count" class="big"></p>
+  <p>Jaana, tumhare liye 3 surprises chhupe hain. Teeno unlock karo, phir ek secret letter milega.</p>
+  <button id="music">Music bajao 🎵</button>
+</section>
+
+<section>
+  <h2>1. Dil ko chhoo lo</h2>
+  <p>Is dil ko <span id="tn">7</span> baar tap karo.</p>
+  <button class="tap" id="tap" aria-label="Tap the heart">♥</button>
+  <p class="msg" id="m1" aria-live="polite">0 / 7</p>
+</section>
+
+<section>
+  <h2>2. Teen tohfe</h2>
+  <p>Har gift kholo, Mera Pukkuuu.</p>
+  <div class="gifts"><button aria-label="Gift 1">🎁</button><button aria-label="Gift 2">🎁</button><button aria-label="Gift 3">🎁</button></div>
+  <p class="msg big" id="m2" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>3. Mera pyaar pakdo</h2>
+  <p>Girte hue <span id="hn">10</span> dil pakdo, Jaana.</p>
+  <div class="game" id="game"><button id="start">Game shuru karo</button></div>
+  <p class="msg" id="m3" aria-live="polite">0 / 10</p>
+  <figure id="reward" hidden>
+    <img src="us.jpg" alt="Ali aur Mahvish">
+    <figcaption>
+      <p class="big">Tum aur main, bas yahi kahani</p>
+      <p>Jaana, gaadi kitni bhi achhi ho, safar tabhi khoobsurat lagta hai jab bagal wali seat pe tum ho.</p>
+      <p>Tumne mera haath nahi, meri poori duniya thaam rakhi hai.</p>
+      <p>2027 ke har raaste par, saath chaloge na, Mera Bachaa?</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Secret letter</h2>
+  <p id="locked">🔒 Abhi band hai. 0 / 3 surprises unlocked.</p>
+  <div class="letter" id="letter" hidden>
+    <p class="big">Meri Jaana,</p>
+    <p>Mera code kabhi kabhi error deta hai, par mera dil har baar ek hi output deta hai: Mahvish.</p>
+    <p>Tum hasti ho toh mera poora din debug ho jata hai.</p>
+    <p>2027 mein bas itni si wish hai: tumhara haath, tumhari baatein, aur tumhare saath wali har subah.</p>
+    <p>Saal badlega, calendar badlega, par mera favourite insaan wahi rahega.</p>
+    <p class="big">if (life) { love(Mahvish); }</p>
+    <p>Hamesha tumhara, Ali</p>
+    <h2>Meri rahogi na?</h2>
+    <button id="yes">Haan ❤</button><button id="no">Nahi</button>
+    <p class="msg big" id="answer" aria-live="polite"></p>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
