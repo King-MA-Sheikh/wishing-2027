@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 
+/* Countdown */
 function tick(){
   const s = Math.floor((CONFIG.newYear - Date.now())/1000);
   $('count').textContent = s <= 0 ? '2027 aa gaya, Jaana! ❤' :
@@ -7,6 +8,7 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 
+/* Heart burst */
 function burst(n=30){
   for(let i=0;i<n;i++){
     const h = document.createElement('span');
@@ -80,20 +82,18 @@ $('no').onclick = () => {
 };
 $('yes').onclick = () => { $('answer').textContent = CONFIG.yesReply; $('no').hidden = true; burst(70); };
 
-/* Soft original melody */
-let audio, loop, n = 0;
-const notes = [523,659,784,659,587,698,880,698,523,659,784,1047];
-function play(){
-  const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime;
-  o.frequency.value = notes[n++ % notes.length];
-  v.gain.setValueAtTime(.12,t); v.gain.exponentialRampToValueAtTime(.001,t+1);
-  o.connect(v); v.connect(audio.destination); o.start(t); o.stop(t+1);
-}
+/* My song: keep song.mp3 in the same folder */
+const song = new Audio('song.mp3');
+song.loop = true;
 $('music').onclick = () => {
-  if(loop){ clearInterval(loop); loop = null; $('music').textContent = 'Music bajao 🎵'; return; }
-  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-  audio.resume(); play(); loop = setInterval(play,450);
-  $('music').textContent = 'Music roko';
+  if (song.paused) {
+    song.play()
+      .then(() => { $('music').textContent = 'Music roko'; })
+      .catch(() => { $('music').textContent = 'song.mp3 nahi mila'; });
+  } else {
+    song.pause();
+    $('music').textContent = 'Music bajao 🎵';
+  }
 };
 
 /* Keep the video playing, even if the phone blocks autoplay at first */
@@ -101,6 +101,7 @@ const video = $('video');
 const playVideo = () => { video.muted = true; video.play().catch(() => {}); };
 playVideo();
 document.addEventListener('pointerdown', () => { if (video.paused) playVideo(); });
+
 $('tn').textContent = CONFIG.tapsNeeded;
 $('hn').textContent = CONFIG.heartsNeeded;
 $('m1').textContent = `0 / ${CONFIG.tapsNeeded}`;
